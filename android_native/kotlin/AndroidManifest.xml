@@ -1,0 +1,7 @@
+<service
+    android:name=".MonitoringService"
+    android:enabled="true"
+    android:exported="false" />
+
+<uses-permission
+    android:name="android.permission.FOREGROUND_SERVICE"/>
