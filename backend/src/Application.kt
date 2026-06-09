@@ -1,32 +1,29 @@
-fun main(args: Array<String>) {
-    io.ktor.server.netty.EngineMain.main(args)
-}
+import database.DatabaseFactory
 
-fun Application.module() {
+fun main() {
 
-    install(ContentNegotiation) {
-        json()
-    }
+    DatabaseFactory.init()
 
-    routing {
+    embeddedServer(Netty, port = 8086) {
+        routing {
 
-        get("/") {
-            call.respondText("Smart Device API Running")
-        }
+            get("/") {
+                call.respondText("Smart Device API Running")
+            }
 
-        get("/devices") {
-
-            val list = listOf(
-                Device(
-                    1,
-                    "Android Phone",
-                    85,
-                    true,
-                    true
+            get("/devices") {
+                call.respond(
+                    listOf(
+                        Device(
+                            1,
+                            "Android Phone",
+                            85,
+                            true,
+                            true
+                        )
+                    )
                 )
-            )
-
-            call.respond(list)
+            }
         }
-    }
+    }.start(wait = true)
 }
